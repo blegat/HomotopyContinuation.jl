@@ -97,11 +97,14 @@ function SemialgebraicSets.solvealgebraicequations(
     m ≥ n || return nothing
     solver, starts = solver_startsolutions(F; hcsolver.options...)
     results = solve(solver, starts)
-    _reconsider_excess_solutions(
-        first(solver.trackers),
-        results,
-        hcsolver.excess_residual_tol,
-    )
+    if m > n
+        # If `m = n`, there there is no excess solution
+        _reconsider_excess_solutions(
+            first(solver.trackers),
+            results,
+            hcsolver.excess_residual_tol,
+        )
+    end
     # Only return real, non-singular solutions
     return real_solutions(results; real_tol = hcsolver.real_tol, only_nonsingular = true)
 end
